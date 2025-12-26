@@ -150,12 +150,12 @@ int main(int argc, char *argv[])
 	int fd;
 	unsigned debug = 0;
 
-	if (argc == 5 && strcmp(argv[1], "-d") == 0) {
+	if (argc >= 4 && strcmp(argv[1], "-d") == 0) {
 		debug = 1;
 		argv++;
 		argc--;
 	}
-	if (argc != 4) {
+	if (argc < 3) {
 		fprintf(stderr, "emu6800: cpu test map.\n");
 		exit(1);
 	}
