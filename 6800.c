@@ -3647,7 +3647,8 @@ int m6800_execute(struct m6800 *cpu)
     else
         cycles += m6800_execute_one(cpu);
 
-    /* FIXME: skip the unneeded stuff on 6800/6808 */
+    if (cpu->intio != INTIO_6803)
+        return cycles;
 
     /* See if we passed the output compare, and as we don't check every
        cycle deal with wraps */
